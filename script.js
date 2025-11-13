@@ -63,7 +63,7 @@ class LinkedList {
         let count = 0;
         while(current) {
             if(count === index) {
-                console.log(current.value);
+                console.log(current._value);
             }
             count++;
             current = current.next;
@@ -71,6 +71,27 @@ class LinkedList {
         return null;
     }
     // Remove at index
+    removeAt(index) {
+        if(index > this._length) {
+            return;
+        }
+
+        let current = this._head;
+        let previous;
+        let count = 0;
+
+        if(index === 0) {
+            this._head = current.next;
+        } else {
+            while(count < index) {
+                count++;
+                previous = current;
+                current= current.next;
+            }
+            previous.next = current.next;
+        }
+        this._length--;
+    }
 
     // Print list data
     printListData() {
@@ -84,6 +105,10 @@ class LinkedList {
         console.log(list);
     }
     // Clear list
+    clearListData() {
+        this._head = null;
+        this._length = 0;
+    }
 
 }
 
@@ -93,6 +118,7 @@ list.insertFirst(100);
 list.insertFirst(200);
 list.insertLast(50);
 list.insertAt(500,1);
-
+list.getAt(1);
+list.removeAt(1);
 console.log(list);
 list.printListData();
